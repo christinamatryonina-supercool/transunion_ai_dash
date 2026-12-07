@@ -358,7 +358,7 @@
     width: 6
     height: 4
   - name: exec_kpi_ai_revenue
-    title: AI Revenue
+    title: AI Revenue (USD + CAD)
     model: transunion_ai
     explore: ga4_ai_traffic
     type: single_value
@@ -687,7 +687,7 @@
     width: 4
     height: 4
   - name: traffic_kpi_revenue
-    title: AI Revenue
+    title: AI Revenue (USD + CAD)
     model: transunion_ai
     explore: ga4_ai_traffic
     type: single_value

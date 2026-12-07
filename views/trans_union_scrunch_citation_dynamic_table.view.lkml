@@ -1,5 +1,4 @@
 # =============================================================================
-
 # Scrunch - 1 row per response x distinct URL linked in the answer
 # DWH.DBO."TransUnion_Scrunch_Citation_Dynamic_Table"
 # =============================================================================
@@ -55,7 +54,8 @@ view: scrunch_citation {
   dimension: is_transunion_citation { group_label: "Citation" type: yesno sql: ${TABLE}.IS_TRANSUNION_CITATION ;; }
 
   dimension: prompt       { group_label: "Prompt" sql: ${TABLE}.PROMPT ;; }
-  dimension: persona_name { group_label: "Prompt" label: "Persona" sql: ${TABLE}.PERSONA_NAME ;; }
+  dimension: persona_name { group_label: "Prompt" label: "Persona" sql: IFF(${TABLE}.PERSONA_ID = '21317', 'Anxious Amy', ${TABLE}.PERSONA_NAME) ;;  # renamed 2026-12-03 (was Free-to-Full Fiona); keyed on ID so it survives the Scrunch backfill
+  }
   dimension: primary_topic { group_label: "Prompt" label: "Brand Attribute / Topic" sql: ${TABLE}.PRIMARY_TOPIC ;; }
   dimension: ai_platform  { group_label: "AI" label: "AI Engine" suggest_explore: ai_platform_suggest suggest_dimension: dim_ai_platform.ai_platform sql: ${TABLE}.AI_PLATFORM ;; }
   dimension: country      { group_label: "Market" sql: ${TABLE}.COUNTRY ;; }

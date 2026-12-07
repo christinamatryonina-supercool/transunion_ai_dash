@@ -1,5 +1,4 @@
 # =============================================================================
-
 # GA4 daily - DWH.DBO."TransUnion_GA4_Daily_Dynamic_Table"
 # - ROW_TYPE sessions | events (device, country) and geo (region, calibrated sessions)
 #   Date + AI Engine cut everything; Device cuts sessions/events; Region cuts geo
@@ -163,7 +162,7 @@ view: ga4_daily {
 
   # ---------------- Revenue ----------------
   measure: transactions        { group_label: "Revenue" type: sum sql: IFF(${is_cp}, ${TABLE}.TRANSACTIONS, NULL) ;; value_format_name: decimal_0 }
-  measure: purchase_revenue    { group_label: "Revenue" label: "Revenue" type: sum sql: IFF(${is_cp}, ${TABLE}.PURCHASE_REVENUE, NULL) ;; value_format_name: usd_0 }
+  measure: purchase_revenue    { group_label: "Revenue" label: "Revenue (USD + CAD)" description: "Sum of GA4 purchase revenue in each property currency: US + SmartMove in USD, Canada in CAD (not converted)" type: sum sql: IFF(${is_cp}, ${TABLE}.PURCHASE_REVENUE, NULL) ;; value_format_name: usd_0 }
   measure: purchase_revenue_pp { group_label: "Revenue · PP" label: "Revenue (PP)" type: sum sql: IFF(${is_pp}, ${TABLE}.PURCHASE_REVENUE, NULL) ;; value_format_name: usd_0 }
 
   # ---------------- Conversions (events rows) ----------------

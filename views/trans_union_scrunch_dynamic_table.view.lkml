@@ -1,5 +1,4 @@
 # =============================================================================
-
 # Scrunch - 1 row per AI response  -  DWH.DBO."TransUnion_Scrunch_Dynamic_Table"
 # - Measures = current period (CP); *_pp = previous period of same length
 # - First-mention = brand_position 'top' (Scrunch has no numeric rank)
@@ -56,7 +55,8 @@ view: scrunch_response {
 
   dimension: prompt_id    { group_label: "Prompt" hidden: yes sql: ${TABLE}.PROMPT_ID ;; }
   dimension: prompt       { group_label: "Prompt" label: "Prompt / Query" sql: ${TABLE}.PROMPT ;; }
-  dimension: persona_name { group_label: "Prompt" label: "Persona" sql: ${TABLE}.PERSONA_NAME ;; }
+  dimension: persona_name { group_label: "Prompt" label: "Persona" sql: IFF(${TABLE}.PERSONA_ID = '21317', 'Anxious Amy', ${TABLE}.PERSONA_NAME) ;;  # renamed 2026-12-03 (was Free-to-Full Fiona); keyed on ID so it survives the Scrunch backfill
+  }
   dimension: stage        { group_label: "Prompt" sql: ${TABLE}.STAGE ;; }
   dimension: is_branded_prompt { group_label: "Prompt" type: yesno sql: ${TABLE}.IS_BRANDED_PROMPT ;; }
   dimension: primary_topic {
